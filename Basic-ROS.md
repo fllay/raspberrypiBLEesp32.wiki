@@ -111,6 +111,24 @@ no new messages
 no new messages
 ```
 
+It can be seen that audio is not working now. Let plug a microphone and try it again.
+
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rostopic hz /a1
+subscribed to [/a1]
+average rate: 19.987
+	min: 0.046s max: 0.054s std dev: 0.00208s window: 19
+average rate: 19.993
+	min: 0.046s max: 0.054s std dev: 0.00149s window: 40
+average rate: 19.931
+	min: 0.046s max: 0.059s std dev: 0.00168s window: 59
+average rate: 19.846
+	min: 0.046s max: 0.060s std dev: 0.00213s window: 79
+average rate: 19.837
+	min: 0.046s max: 0.060s std dev: 0.00214s window: 99
+```
+
+We can see now `audio` node is working now.
 
 `rosnode info` is a command to show information about node.
 ```
@@ -141,4 +159,5 @@ Connections:
     * transport: TCPROS
 
 ```
+
 
