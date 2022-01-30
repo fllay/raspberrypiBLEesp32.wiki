@@ -7,10 +7,14 @@ There are three type of communications in ROS.
 * Service
 * Action
 
-Pub/Sub is the fastest way to exchange 
+Pub/Sub is the fastest way to exchange messages among nodes. A message can be sent from a node to a node (1:1), a node to many nodes (1:N) or many nodes to many nodes (N:N). 
 
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros2.png?raw=true)
+
+Service is similar to ask a question and wait for an answer. An example below shows that the client ask for time from the server and the client is waiting for the answer from the server.
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros3.png?raw=true)
+
+
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros4.png?raw=true)
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros5.png?raw=true)
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros6.png?raw=true)
