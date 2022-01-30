@@ -1,4 +1,3 @@
-# raspberrypiBLEesp32
 To create communication between a raspberry pi (e.g. Kidbright AI bot, box) and a Kidbright32 board, we can use GATT BLE since it does not require paring process. It can only use MAC address and UUIDs to establish a link between the raspberry pi and the Kidbright32 board. 
 
 BLE protocol stack is shown below. 
