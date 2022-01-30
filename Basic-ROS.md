@@ -7,15 +7,23 @@ There are three type of communications in ROS.
 * Service
 * Action
 
-Pub/Sub is the fastest way to exchange messages among nodes. A message can be sent from a node to a node (1:1), a node to many nodes (1:N) or many nodes to many nodes (N:N). 
+ROS Pub/Sub is the fastest way to exchange messages among nodes. A message can be sent from a node to a node (1:1), a node to many nodes (1:N) or many nodes to many nodes (N:N). 
 
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros2.png?raw=true)
 
-Service is similar to ask a question and wait for an answer. An example below shows that the client ask for time from the server and the client is waiting for the answer from the server.
+ROS service is similar to ask a question and wait for an answer. An example below shows that the client ask for time from the server and the client is waiting for the answer from the server. It can be used for short processing time task. 
+
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros3.png?raw=true)
+
+For long processing time task, we can use ROS action. The difference between action and service is that ROS action will return progress during waiting time and, hence, the client will know the task progress. The example of ROS action is robot navigation. Since, the robot will take sometime to move from point A to point B, it has to report progress so that the client will know the robot status such as running, finding route or reaching destination.
 
 
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros4.png?raw=true)
+
+The following table is ROS command lines to interact with ROS. The star rating indicates that the importance of the commands.
+
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros5.png?raw=true)
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros6.png?raw=true)
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros7.png?raw=true)
+
+
