@@ -26,4 +26,47 @@ The following table is ROS command lines to interact with ROS. The star rating i
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros6.png?raw=true)
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/ros7.png?raw=true)
 
+`rosnode list` is a command to list all running ROS node.
+
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rosnode list
+/audio_stream_761_1642600357700
+/cam_stream
+/rosbridge_websocket
+/rosout
+/rosserial_lino
+/save_wave_file
+/server_stdio
+/web_video_server
+```
+
+and `rostopic list` is a command to show all topics.
+
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rostopic list
+/a1
+/audio_int
+/client_count
+/cmd_vel
+/connected_clients
+/diagnostics
+/inference
+/inputAN
+/output
+/output/image_raw/compressed
+/record_status
+/rosout
+/rosout_agg
+/save_wave_file/cancel
+/save_wave_file/feedback
+/save_wave_file/goal
+/save_wave_file/result
+/save_wave_file/status
+/sound_level
+/std_done
+/std_out
+/std_out_python
+/voltage
+```
+
 
