@@ -69,4 +69,76 @@ pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rostopic list
 /voltage
 ```
 
+`rostopic info` is a command to show information about underlying topic.
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rostopic info /a1
+Type: std_msgs/String
+
+Publishers: 
+ * /audio_stream_761_1642600357700 (http://raspberrypi:36747/)
+
+Subscribers: None
+```
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rostopic info /output/image_raw/compressed
+Type: sensor_msgs/CompressedImage
+
+Publishers: 
+ * /cam_stream (http://raspberrypi:38949/)
+
+Subscribers: 
+ * /web_video_server (http://raspberrypi:34781/)
+```
+To check topic activity, we can use `rostopic hz`
+
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rostopic hz /output/image_raw/compressed
+subscribed to [/output/image_raw/compressed]
+average rate: 10.038
+	min: 0.096s max: 0.103s std dev: 0.00210s window: 10
+average rate: 10.013
+	min: 0.096s max: 0.103s std dev: 0.00196s window: 20
+average rate: 10.011
+	min: 0.096s max: 0.104s std dev: 0.00212s window: 30
+```
+If the topic is inactive
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rostopic hz /a1
+subscribed to [/a1]
+no new messages
+no new messages
+no new messages
+no new messages
+```
+
+
+`rosnode info` is a command to show information about node.
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rosnode info /cam_stream
+--------------------------------------------------------------------------------
+Node [/cam_stream]
+Publications: 
+ * /output/image_raw/compressed [sensor_msgs/CompressedImage]
+ * /rosout [rosgraph_msgs/Log]
+
+Subscriptions: None
+
+Services: 
+ * /cam_stream/get_loggers
+ * /cam_stream/set_logger_level
+
+
+contacting node http://raspberrypi:38949/ ...
+Pid: 760
+Connections:
+ * topic: /output/image_raw/compressed
+    * to: /web_video_server
+    * direction: outbound (37851 - 127.0.0.1:38860) [17]
+    * transport: TCPROS
+ * topic: /rosout
+    * to: /rosout
+    * direction: outbound (37851 - 127.0.0.1:38806) [16]
+    * transport: TCPROS
+
+```
 
