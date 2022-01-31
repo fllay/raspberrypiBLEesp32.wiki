@@ -218,7 +218,7 @@ Create a publisher node using
 pub = rospy.Publisher('chatter', String, queue_size=10)
 rospy.init_node('talker', anonymous=True)
 ```
-We can then specify publishing rate 
+We use `talker` as a node name and `chatter` as a topic name. We can then specify publishing rate 
 ```
 rate = rospy.Rate(10) # 10hz
 ```
@@ -323,4 +323,71 @@ data: "hello world 1643596869.3257182"
 
 ```
 
+
+We can now create `sub.py` for subscriber testing. In subscriber, we need a callback function 
+```
+def callback(data):
+    rospy.loginfo(rospy.get_caller_id() + "I heard %s", data.data)
+```
+
+and we can start to subscribe data by
+
+```
+rospy.init_node('listener', anonymous=True)
+rospy.Subscriber("chatter", String, callback)
+rospy.spin()
+```
+
+It can be seen that we use `listener ` as a node name and `chatter` as a topic name which is the same in publisher node.
+
+
+The complete `sub.py` is listed below.
+
+```
+#!/usr/bin/env python3
+import rospy
+from std_msgs.msg import String
+
+def callback(data):
+    rospy.loginfo(rospy.get_caller_id() + "I heard %s", data.data)
+    
+def listener():
+
+    # In ROS, nodes are uniquely named. If two nodes with the same
+    # name are launched, the previous one is kicked off. The
+    # anonymous=True flag means that rospy will choose a unique
+    # name for our 'listener' node so that multiple listeners can
+    # run simultaneously.
+    rospy.init_node('listener', anonymous=True)
+
+    rospy.Subscriber("chatter", String, callback)
+
+    # spin() simply keeps python from exiting until this node is stopped
+    rospy.spin()
+
+if __name__ == '__main__':
+    listener()
+```
+
+and We set permission of `pub.py`
+
+```
+pi@raspberrypi:~/linorobot_ws/src/tutorial/scripts $ chmod 755 sub.py
+```
+
+Now we can use `sub.py` to listen to `chatter`
+
+```
+pi@raspberrypi:~/linorobot_ws/src/tutorial/scripts $ 
+pi@raspberrypi:~/linorobot_ws/src/tutorial/scripts $ 
+pi@raspberrypi:~/linorobot_ws/src/tutorial/scripts $ ./sub.py 
+[INFO] [1643613044.335094]: /listener_6604_1643613043276I heard hello world 1643613044.3257084
+[INFO] [1643613045.335134]: /listener_6604_1643613043276I heard hello world 1643613045.325772
+[INFO] [1643613046.336760]: /listener_6604_1643613043276I heard hello world 1643613046.3258302
+[INFO] [1643613047.335353]: /listener_6604_1643613043276I heard hello world 1643613047.325015
+[INFO] [1643613048.335160]: /listener_6604_1643613043276I heard hello world 1643613048.3254073
+[INFO] [1643613049.335197]: /listener_6604_1643613043276I heard hello world 1643613049.3257468
+[INFO] [1643613050.334861]: /listener_6604_1643613043276I heard hello world 1643613050.325723
+[INFO] [1643613051.337672]: /listener_6604_1643613043276I heard hello world 1643613051.32572
+```
 
