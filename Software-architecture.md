@@ -1,4 +1,6 @@
 There are two parts of software. One is backend software running on a embedded linux board and another one is frontend (Web application) also running on the embedded linux board. They are connected by `Rosbridge` as shown below.
+
+
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/sw1.png?raw=true)
 
 `roscore` is a program to manage all messages in ROS while the frontend is serve from server programs. There are two API servers running on the embedded linux board. 
