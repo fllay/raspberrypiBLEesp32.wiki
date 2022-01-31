@@ -69,4 +69,10 @@ Connections:
     * transport: TCPROS
 ```
 
-![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/kidbrightSW.png?raw=true)aaaa
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/kidbrightSW.png?raw=true)
+
+ROS node that is responsible to control robot is `/rosserial_lino`. There are many topic for this node. However, the main topic to control robot movement is `/cmd_vel`.
+
+There are two nodes, namely `/rosbridge_websocket` and `/web_video_server`, which are used for communicating with Web application.
+
+
