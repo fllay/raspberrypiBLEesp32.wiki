@@ -235,7 +235,7 @@ while not rospy.is_shutdown():
 The complete code is in `/scripts/pub.py` and shown below.
 
 ```
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # license removed for brevity
 import rospy
 from std_msgs.msg import String
@@ -243,7 +243,7 @@ from std_msgs.msg import String
 def talker():
     pub = rospy.Publisher('chatter', String, queue_size=10)
     rospy.init_node('talker', anonymous=True)
-    rate = rospy.Rate(10) # 10hz
+    rate = rospy.Rate(1) # 10hz
     while not rospy.is_shutdown():
         hello_str = "hello world %s" % rospy.get_time()
         rospy.loginfo(hello_str)
@@ -256,3 +256,71 @@ if __name__ == '__main__':
     except rospy.ROSInterruptException:
         pass
 ``` 
+
+We need to set permission of `pub.py`
+
+```
+pi@raspberrypi:~/linorobot_ws/src/tutorial/scripts $ chmod 755 pub.py
+```
+
+then we can test `pub.py`
+
+```
+pi@raspberrypi:~/linorobot_ws/src/tutorial/scripts $ ./pub.py 
+[INFO] [1643596631.325158]: hello world 1643596631.3245065
+[INFO] [1643596632.326415]: hello world 1643596632.3258057
+[INFO] [1643596633.326346]: hello world 1643596633.325707
+```
+
+We can check `chatter` topic using `rostopic list`
+
+```
+pi@raspberrypi:~ $ rostopic list
+/a1
+/audio_int
+/chatter
+/client_count
+/cmd_vel
+/connected_clients
+/diagnostics
+/inputAN
+/output
+/output/image_raw/compressed
+/rosout
+/rosout_agg
+/save_wave_file/cancel
+/save_wave_file/feedback
+/save_wave_file/goal
+/save_wave_file/result
+/save_wave_file/status
+/sound_level
+/std_done
+/std_out
+/std_out_python
+/voltage
+```
+
+The published data can be monitored by using `rostopic echo /chatter`
+
+```
+pi@raspberrypi:~ $ rostopic echo /chatter
+data: "hello world 1643596862.3257308"
+---
+data: "hello world 1643596863.3253927"
+---
+data: "hello world 1643596864.3257298"
+---
+data: "hello world 1643596865.3249028"
+---
+data: "hello world 1643596866.3250768"
+---
+data: "hello world 1643596867.3257227"
+---
+data: "hello world 1643596868.3257222"
+---
+data: "hello world 1643596869.3257182"
+---
+
+```
+
+
