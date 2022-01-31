@@ -54,3 +54,47 @@ We can also see from `rosnode list` for these two nodes.
 /talker_27721_1643596630977
 /web_video_server
 ```
+
+Web application is in `/home/pi/kbclientNew/nectec-client` directory. 
+
+```
+pi@raspberrypi:~/kbclientNew/nectec-client $ ls -l
+total 676
+drwxr-xr-x    3 pi pi   4096 Jul 28  2021 Example_ObjectDetection
+-rw-r--r--    1 pi pi    399 Jul 28  2021 README.md
+drwxr-xr-x    4 pi pi   4096 Jul 28  2021 aoba
+-rw-r--r--    1 pi pi     53 Jul 28  2021 babel.config.js
+drwxr-xr-x   10 pi pi   4096 Jan 19 06:52 dist
+drwxr-xr-x    3 pi pi   4096 Jul 28  2021 eru
+drwxr-xr-x    3 pi pi   4096 Jul 28  2021 hifumi
+drwxr-xr-x    3 pi pi   4096 Jul 28  2021 inko
+drwxr-xr-x    3 pi pi   4096 Aug  1  2021 mio
+drwxr-xr-x 1038 pi pi  36864 Jul 29  2021 node_modules
+-rw-r--r--    1 pi pi 597552 Jul 29  2021 package-lock.json
+-rw-r--r--    1 pi pi   2527 Jul 28  2021 package.json
+drwxr-xr-x    3 pi pi   4096 Jul 28  2021 public
+drwxr-xr-x    8 pi pi   4096 Jul 28  2021 src
+-rw-r--r--    1 pi pi    152 Jul 28  2021 vue.config.js
+```
+
+and the source code is in `src`. The web app is written using Vue framework. The projects are directories in this folder `/home/pi/kbclientNew/nectec-client/dist`. For example
+
+
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist $ ls -l
+total 36
+drwxr-xr-x 3 pi pi 4096 Aug  2 04:48 aoba
+drwxr-xr-x 4 pi pi 4096 Jan 31 12:11 cake
+drwxr-xr-x 2 pi pi 4096 Aug  2 04:46 img
+-rw-r--r-- 1 pi pi  484 Aug  2 04:46 index.html
+drwxr-xr-x 3 pi pi 4096 Jan 31 08:16 inko
+drwxr-xr-x 2 pi pi 4096 Aug  2 04:46 js
+drwxr-xr-x 3 pi pi 4096 Aug  2 05:04 koguma
+drwxr-xr-x 3 pi pi 4096 Aug  2 04:47 shii
+drwxr-xr-x 3 pi pi 4096 Aug  2 04:46 soundApp
+```
+
+It can be observed that there are few projects here. `aoba`, `cake`, `inko`, `koguma` and `shii`. 
+
+
+
