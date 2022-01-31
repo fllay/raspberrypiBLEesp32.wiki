@@ -160,4 +160,99 @@ Connections:
 
 ```
 
+## Create a ROS package
+`catkin_create_pkg package_name std_msgs rospy roscpp` is the command to create ROS package. Let us create a ROS package called tutorial.
+First change directory to `linorobot_ws/src/`
+```
+pi@raspberrypi:~ $ cd linorobot_ws/src/
+```
+Then create `tutorial` package 
+```
+pi@raspberrypi:~/linorobot_ws/src $ catkin_create_pkg tutorial std_msgs rospy roscpp
+Created file tutorial/package.xml
+Created file tutorial/CMakeLists.txt
+Created folder tutorial/include/tutorial
+Created folder tutorial/src
+Successfully created files in /home/pi/linorobot_ws/src/tutorial. Please adjust the values in package.xml.
+```
 
+Let change directory to `tutorial` package.
+```
+pi@raspberrypi:~/linorobot_ws/src $ cd tutorial
+```
+and check the content of `tutorial` directory
+
+```
+pi@raspberrypi:~/linorobot_ws/src/tutorial $ ls -l
+total 20
+-rw-r--r-- 1 pi pi 7057 Jan 31 02:03 CMakeLists.txt
+drwxr-xr-x 3 pi pi 4096 Jan 31 02:03 include
+-rw-r--r-- 1 pi pi 2859 Jan 31 02:03 package.xml
+drwxr-xr-x 2 pi pi 4096 Jan 31 02:03 src
+```
+
+`src` directory if for c++ code
+We have to create `scripts` and `srv` directories. `scripts` directory is for python code and `srv` directory is for ROS service definition.
+
+```
+pi@raspberrypi:~/linorobot_ws/src/tutorial $ mkdir scripts
+pi@raspberrypi:~/linorobot_ws/src/tutorial $ mkdir srv
+```
+
+and let check newly created directories.
+
+```
+pi@raspberrypi:~/linorobot_ws/src/tutorial $ ls -l
+total 28
+-rw-r--r-- 1 pi pi 7057 Jan 31 02:03 CMakeLists.txt
+drwxr-xr-x 3 pi pi 4096 Jan 31 02:03 include
+-rw-r--r-- 1 pi pi 2859 Jan 31 02:03 package.xml
+drwxr-xr-x 2 pi pi 4096 Jan 31 02:11 scripts
+drwxr-xr-x 2 pi pi 4096 Jan 31 02:03 src
+drwxr-xr-x 2 pi pi 4096 Jan 31 02:11 srv
+```
+
+## Create ROS node for publisher and subscriber
+Create a publisher node using
+```
+pub = rospy.Publisher('chatter', String, queue_size=10)
+rospy.init_node('talker', anonymous=True)
+```
+We can then specify publishing rate 
+```
+rate = rospy.Rate(10) # 10hz
+```
+
+and we start to publish data by
+```
+while not rospy.is_shutdown():
+        hello_str = "hello world %s" % rospy.get_time()
+        rospy.loginfo(hello_str)
+        pub.publish(hello_str)
+        rate.sleep()
+```
+
+The complete code is in `/scripts/pub.py` and shown below.
+
+```
+#!/usr/bin/env python
+# license removed for brevity
+import rospy
+from std_msgs.msg import String
+
+def talker():
+    pub = rospy.Publisher('chatter', String, queue_size=10)
+    rospy.init_node('talker', anonymous=True)
+    rate = rospy.Rate(10) # 10hz
+    while not rospy.is_shutdown():
+        hello_str = "hello world %s" % rospy.get_time()
+        rospy.loginfo(hello_str)
+        pub.publish(hello_str)
+        rate.sleep()
+
+if __name__ == '__main__':
+    try:
+        talker()
+    except rospy.ROSInterruptException:
+        pass
+``` 
