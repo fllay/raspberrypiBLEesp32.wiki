@@ -186,3 +186,26 @@ It can be seen that there is a model file in the project directory.
 ```
 retrained_model_edgetpu.tflite
 ```
+
+## Manually run python script
+
+`test1.py` can be execute in the project directory using 
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/inko $ python3 test1.py 
+
+[cx: 0.98828125
+cy: 0.98828125
+width: 0.0
+height: 0.0
+label: "totoro"]
+[cx: 0.98828125
+cy: 0.98828125
+width: 0.0
+height: 0.0
+label: "totoro"]
+[cx: 0.9921875
+cy: 0.9921875
+width: 0.0
+```
+
+By running python code using command line, it will be more responsive than web UI. Moreover, we can see any error in the code on the console.
