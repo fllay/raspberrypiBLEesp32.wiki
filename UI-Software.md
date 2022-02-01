@@ -138,7 +138,7 @@ Response
 </td>
 
 <td>
-<pre>
+<pre><code class="python">
 class2 = None
 
 
