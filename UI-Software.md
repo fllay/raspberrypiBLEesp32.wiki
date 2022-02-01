@@ -17,6 +17,8 @@ pi@raspberrypi:~/linorobot_ws/src/tutorial/scripts $ pm2 list
 
 `app3` is a python code to server APIs for AI and `index` is a Nodejs code to perform house keeping. 
 
+## ROS sensor nodes
+
 ROS nodes for sensor interface is contains in `kidbright_tpu_nanopi` package. There are two main sensors, camera and microphone. `audio_node.py` is a node to interface with microphone and `cam_stream.py` is a node to control camera.
 
 ```
@@ -55,6 +57,7 @@ We can also see from `rosnode list` for these two nodes.
 /web_video_server
 ```
 
+## Web application directory
 Web application is in `/home/pi/kbclientNew/nectec-client` directory. 
 
 ```
