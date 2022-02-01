@@ -116,10 +116,9 @@ Blockly code will be save into `test1.xml` and when user press `Run`, Blockly co
 
 | Blockly code      | test1.py |
 | ----------- | ----------- |
-| ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screen%20Shot%202565-02-01%20at%2009.20.13.png?raw=true)   |class2 = None
-
-
-from geometry_msgs.msg import Twist
+| ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screen%20Shot%202565-02-01%20at%2009.20.13.png?raw=true)   |<p>```
+class2 = None</p>
+<p>from geometry_msgs.msg import Twist
 import rospy
 import time
 rospy.init_node('get_center', anonymous=True)
@@ -136,12 +135,13 @@ import time
 import os
 ros_nodes = rosnode.get_node_names()
 if not '/image_class' in ros_nodes:
-	command='rosrun kidbright_tpu tpu_classify.py /home/pi/kbclientNew/nectec-client/dist/inko'
-	process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE)
-	time.sleep(10)
+    command='rosrun kidbright_tpu tpu_classify.py /home/pi/kbclientNew/nectec-client/dist/inko'
+    process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE)
+    time.sleep(10)
 while not rospy.is_shutdown():
   class2 = rospy.wait_for_message('/tpu_objects', tpu_objects, timeout=4).tpu_objects
-  print(class2) |
+  print(class2)</p>
+<p>```</p>%        |
 
 <pre>
 class2 = None
