@@ -112,33 +112,11 @@ drwxr-xr-x 2 pi pi    4096 Aug  2  2021 images
 
 Blockly code will be save into `test1.xml` and when user press `Run`, Blockly code will be converted into `test1.py` file.  Let compare `test.py` content with our Blockly code.
 
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screen%20Shot%202565-02-01%20at%2009.20.13.png?raw=true)   
 
+and test1.py
 
-| Blockly code      | test1.py |
-| ----------- | ----------- |
-| ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screen%20Shot%202565-02-01%20at%2009.20.13.png?raw=true)   |     |
-
-<table>
-<tr>
-<th>
-Status
-</th>
-<th>
-Response
-</th>
-</tr>
-
-<tr>
-
-<td>
-<pre>
-<br/><br/><br/>      
-<img alt="Qries" src="https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screen%20Shot%202565-02-01%20at%2009.20.13.png?raw=true"><br/><br/><br/><br/><br/>400<br/>
-</pre>
-</td>
-
-<td>
-<pre><code class="python">
+```
 class2 = None
 
 
@@ -166,42 +144,7 @@ while not rospy.is_shutdown():
   class2 = rospy.wait_for_message('/tpu_objects', tpu_objects, timeout=4).tpu_objects
   print(class2)
 
-</pre>
-</td>
-
-</tr>
-</table>
-
-
-<pre>
-class2 = None
-
-
-from geometry_msgs.msg import Twist
-import rospy
-import time
-rospy.init_node('get_center', anonymous=True)
-velocity_publisher = rospy.Publisher('/cmd_vel', Twist, queue_size=1)
-vel_msg = Twist()
-import roslib
-import rospy
-from kidbright_tpu.msg import tpu_object
-from kidbright_tpu.msg import tpu_objects
-from std_msgs.msg import String,Int16MultiArray
-import rosnode
-import subprocess
-import time
-import os
-ros_nodes = rosnode.get_node_names()
-if not '/image_class' in ros_nodes:
-	command='rosrun kidbright_tpu tpu_classify.py /home/pi/kbclientNew/nectec-client/dist/inko'
-	process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE)
-	time.sleep(10)
-while not rospy.is_shutdown():
-  class2 = rospy.wait_for_message('/tpu_objects', tpu_objects, timeout=4).tpu_objects
-  print(class2)
-
-</pre>  
+```
 
 
 
