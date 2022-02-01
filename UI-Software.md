@@ -132,7 +132,9 @@ Response
 
 <td>
 <pre>
-<br/><br/><br/>200<br/><br/><br/><br/><br/>400<br/>
+<br/><br/><br/>      
+<img alt="Qries" src="https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screen%20Shot%202565-02-01%20at%2009.20.13.png?raw=true"
+         width=150" height="70"><br/><br/><br/><br/><br/>400<br/>
 </pre>
 </td>
 
