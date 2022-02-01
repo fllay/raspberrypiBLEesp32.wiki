@@ -97,6 +97,8 @@ drwxr-xr-x 3 pi pi 4096 Aug  2 04:46 soundApp
 It can be observed that there are few projects here. `aoba`, `cake`, `inko`, `koguma` and `shii`. 
 Let take a look at `inko` project.
 
+## Project directory
+
 ```
 pi@raspberrypi:~/kbclientNew/nectec-client/dist/inko $ ls -l
 total 3384
@@ -146,6 +148,38 @@ while not rospy.is_shutdown():
 
 ```
 
+## Model file
+Now let train our model and download it.
 
+Before downloading the mode
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/inko $ ls -l
+total 3384
+drwxr-xr-x 2 pi pi    4096 Aug  2  2021 images
+-rw-r--r-- 1 pi pi 3434344 Jan 31 08:19 images.zip
+-rw-r--r-- 1 pi pi    1637 Aug  2  2021 imclass.json
+-rw-r--r-- 1 pi pi      53 Aug  2  2021 label.json
+-rw-r--r-- 1 pi pi      22 Jan 31 08:19 label_map.txt
+-rw-r--r-- 1 pi pi     153 Aug  2  2021 project.xml
+-rw-r--r-- 1 pi pi     812 Feb  1 02:15 test1.py
+-rw-r--r-- 1 pi pi    1225 Feb  1 02:15 test1.xml
+```
+after the model is downloaded
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/inko $ ls -l
+total 6772
+drwxr-xr-x 2 pi pi    4096 Aug  2  2021 images
+-rw-r--r-- 1 pi pi 3434344 Feb  1 02:56 images.zip
+-rw-r--r-- 1 pi pi    1637 Aug  2  2021 imclass.json
+-rw-r--r-- 1 pi pi      53 Aug  2  2021 label.json
+-rw-r--r-- 1 pi pi      22 Feb  1 02:56 label_map.txt
+-rw-r--r-- 1 pi pi     153 Aug  2  2021 project.xml
+-rw-r--r-- 1 pi pi 3468864 Feb  1 02:57 retrained_model_edgetpu.tflite
+-rw-r--r-- 1 pi pi     812 Feb  1 02:15 test1.py
+-rw-r--r-- 1 pi pi    1225 Feb  1 02:15 test1.xml
+```
 
-
+It can be seen that there is a model file in the project directory.
+```
+retrained_model_edgetpu.tflite
+```
