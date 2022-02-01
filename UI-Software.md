@@ -146,8 +146,7 @@ while not rospy.is_shutdown():
   class2 = rospy.wait_for_message('/tpu_objects', tpu_objects, timeout=4).tpu_objects
   print(class2)
 
-</pre>    
-|
+</pre>  |
 
 
 
