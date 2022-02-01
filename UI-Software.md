@@ -133,23 +133,39 @@ Response
 <td>
 <pre>
 <br/><br/><br/>      
-<img alt="Qries" src="https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screen%20Shot%202565-02-01%20at%2009.20.13.png?raw=true"
-         width=150" height="70"><br/><br/><br/><br/><br/>400<br/>
+<img alt="Qries" src="https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screen%20Shot%202565-02-01%20at%2009.20.13.png?raw=true"><br/><br/><br/><br/><br/>400<br/>
 </pre>
 </td>
 
 <td>
 <pre>
-json
-  {
-    "id": 10,
-    "username": "alanpartridge",
-    "email": "alan@alan.com",
-    "password_hash": "$2a$10$uhUIUmVWVnrBWx9rrDWhS.CPCWCZsyqqa8./whhfzBZydX7yvahHS",
-    "password_salt": "$2a$10$uhUIUmVWVnrBWx9rrDWhS.",
-    "created_at": "2015-02-14T20:45:26.433Z",
-    "updated_at": "2015-02-14T20:45:26.540Z"
-}
+class2 = None
+
+
+from geometry_msgs.msg import Twist
+import rospy
+import time
+rospy.init_node('get_center', anonymous=True)
+velocity_publisher = rospy.Publisher('/cmd_vel', Twist, queue_size=1)
+vel_msg = Twist()
+import roslib
+import rospy
+from kidbright_tpu.msg import tpu_object
+from kidbright_tpu.msg import tpu_objects
+from std_msgs.msg import String,Int16MultiArray
+import rosnode
+import subprocess
+import time
+import os
+ros_nodes = rosnode.get_node_names()
+if not '/image_class' in ros_nodes:
+	command='rosrun kidbright_tpu tpu_classify.py /home/pi/kbclientNew/nectec-client/dist/inko'
+	process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE)
+	time.sleep(10)
+while not rospy.is_shutdown():
+  class2 = rospy.wait_for_message('/tpu_objects', tpu_objects, timeout=4).tpu_objects
+  print(class2)
+
 </pre>
 </td>
 
