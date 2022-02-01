@@ -95,6 +95,58 @@ drwxr-xr-x 3 pi pi 4096 Aug  2 04:46 soundApp
 ```
 
 It can be observed that there are few projects here. `aoba`, `cake`, `inko`, `koguma` and `shii`. 
+Let take a look at `inko` project.
+
+```
+pi@raspberrypi:~/kbclientNew/nectec-client/dist/inko $ ls -l
+total 3384
+drwxr-xr-x 2 pi pi    4096 Aug  2  2021 images
+-rw-r--r-- 1 pi pi 3434344 Jan 31 08:19 images.zip
+-rw-r--r-- 1 pi pi    1637 Aug  2  2021 imclass.json
+-rw-r--r-- 1 pi pi      53 Aug  2  2021 label.json
+-rw-r--r-- 1 pi pi      22 Jan 31 08:19 label_map.txt
+-rw-r--r-- 1 pi pi     153 Aug  2  2021 project.xml
+-rw-r--r-- 1 pi pi     812 Feb  1 02:15 test1.py
+-rw-r--r-- 1 pi pi    1225 Feb  1 02:15 test1.xml
+```
+
+Blockly code will be save into `test1.xml` and when user press `Run`, Blockly code will be converted into `test1.py` file.  Let compare `test.py` content with our Blockly code.
+
+
+
+| Blockly code      | test1.py |
+| ----------- | ----------- |
+| ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screen%20Shot%202565-02-01%20at%2009.20.13.png?raw=true)     |```
+
+class2 = None
+
+
+from geometry_msgs.msg import Twist
+import rospy
+import time
+rospy.init_node('get_center', anonymous=True)
+velocity_publisher = rospy.Publisher('/cmd_vel', Twist, queue_size=1)
+vel_msg = Twist()
+import roslib
+import rospy
+from kidbright_tpu.msg import tpu_object
+from kidbright_tpu.msg import tpu_objects
+from std_msgs.msg import String,Int16MultiArray
+import rosnode
+import subprocess
+import time
+import os
+ros_nodes = rosnode.get_node_names()
+if not '/image_class' in ros_nodes:
+	command='rosrun kidbright_tpu tpu_classify.py /home/pi/kbclientNew/nectec-client/dist/inko'
+	process = subprocess.Popen(command, shell=True, stdout=subprocess.PIPE)
+	time.sleep(10)
+while not rospy.is_shutdown():
+  class2 = rospy.wait_for_message('/tpu_objects', tpu_objects, timeout=4).tpu_objects
+  print(class2)
+
+```       |
+
 
 
 
