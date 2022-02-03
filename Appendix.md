@@ -30,6 +30,10 @@ Once you get in, you will see the following pages.
 
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(17).png?raw=true)
 
+## MobaXterm interface
+We can create, edit and delete file from the MobaXterm interface. 
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba7.png?raw=true)
+
 ## Editing file in AI Bot
 On the left of MobaXterm, you can see file and folder listing and on the right, you can see the command terminal.
 
