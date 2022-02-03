@@ -19,3 +19,6 @@ Then click SSH
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba4.png?raw=true)
 and enter the following information to get ssh connection to AI bot
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba1.png?raw=true)
+SSH will ask you to enter password. The password for Nanopi is "pi" and for Raspberry Pi is "raspberry". Note that when you type the password, it will not show but it is actually there. After the password is entered, we can just press Enter key.
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(16).png?raw=true)
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(17).png?raw=true)
