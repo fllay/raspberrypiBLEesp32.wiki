@@ -29,3 +29,6 @@ Once you get in, you will see the following pages.
 On the left of MobaXterm, you can see file and folder listing and on the right, you can see the command terminal.
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba5.png?raw=true)
 We can select any file on left panel to edit. For example, if we want to edit `test.py`, we just right click on file name and choose `open with default editor`
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba6.png?raw=true)
+Then the editor will show up and we can edit the file.
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(28).png?raw=true)
