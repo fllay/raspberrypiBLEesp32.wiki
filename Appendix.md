@@ -28,3 +28,4 @@ Once you get in, you will see the following pages.
 ## Editing file in AI Bot
 On the left of MobaXterm, you can see file and folder listing and on the right, you can see the command terminal.
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba5.png?raw=true)
+We can select any file on left panel to edit. For example, if we want to edit `test.py`, we just right click on file name and choose `open with default editor`
