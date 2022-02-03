@@ -34,7 +34,7 @@ Once you get in, you will see the following pages.
 We can create, edit and delete file from the MobaXterm interface. 
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba7.png?raw=true)
 
-## Editing file in AI Bot
+## Edit existing file in AI Bot
 On the left of MobaXterm, you can see file and folder listing and on the right, you can see the command terminal.
 
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba5.png?raw=true)
@@ -44,3 +44,13 @@ We can select any file on left panel to edit. For example, if we want to edit `t
 Then the editor will show up and we can edit the file.
 
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(28).png?raw=true)
+
+## Create a new file
+We can create a new file in current directory by clicking `New file`.
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba8.png?raw=true)
+We then enter a file name and click OK.
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba9.png?raw=true)
+Our newly created file will show up on the file panel.
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(34).png?raw=true)
+
+
