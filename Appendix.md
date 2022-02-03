@@ -24,3 +24,7 @@ SSH will ask you to enter password. The password for Nanopi is "pi" and for Rasp
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(16).png?raw=true)
 Once you get in, you will see the following pages.
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(17).png?raw=true)
+
+## Editing file in AI Bot
+On the left of MobaXterm, you can see file and folder listing and on the right, you can see the command terminal.
+![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/moba5.png?raw=true)
