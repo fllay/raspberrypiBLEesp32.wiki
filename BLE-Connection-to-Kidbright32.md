@@ -200,6 +200,72 @@ WARNING: You are using pip version 20.3.1; however, version 21.3.1 is available.
 You should consider upgrading via the '/usr/bin/python3 -m pip install --upgrade pip' command.
 ```
 
+We start with scanning code to see all BLE devices around us. Let create a `bluesman.py`
+
+```
+from bluepy.btle import Scanner, DefaultDelegate
+
+class ScanDelegate(DefaultDelegate):
+    def __init__(self):
+        DefaultDelegate.__init__(self)
+
+    def handleDiscovery(self, dev, isNewDev, isNewData):
+        if isNewDev:
+            print("Discovered device", dev.addr)
+        elif isNewData:
+            print("Received new data from", dev.addr)
+
+scanner = Scanner().withDelegate(ScanDelegate())
+devices = scanner.scan(10.0)
+
+for dev in devices:
+    print("Device {} ({}), RSSI={} dB".format(dev.addr, dev.addrType, dev.rssi))
+    for (adtype, desc, value) in dev.getScanData():
+        print("  {} = {}".format(desc, value))
+```
+
+We can then execute code to see the BLE devices. Note that we need `sudo` to run this command.
+
+```
+pi@KidBrightAI02:~/python$ sudo python3 blescan.py 
+Discovered device 8c:aa:b5:8c:b7:1a
+Discovered device 50:34:fc:14:f5:38
+Discovered device 1c:3c:b1:a9:55:e6
+Discovered device 6c:14:4b:b4:81:63
+Discovered device 36:ba:92:c1:e5:e5
+Discovered device d0:03:4b:e6:b6:8a
+Discovered device e8:e3:74:b8:dc:34
+Discovered device ff:b3:dd:32:e4:20
+Device 8c:aa:b5:8c:b7:1a (public), RSSI=-104 dB
+  Flags = 06
+  Complete Local Name = UART Service
+  Manufacturer = 12234556
+  Tx Power = eb
+Device 50:34:fc:14:f5:38 (random), RSSI=-106 dB
+  Flags = 1a
+  Tx Power = 0c
+  Manufacturer = 4c0010070a1fa9aec2ad58
+Device 1c:3c:b1:a9:55:e6 (random), RSSI=-108 dB
+  Flags = 1a
+  Manufacturer = 4c0009060305c0a8440c
+Device 6c:14:4b:b4:81:63 (random), RSSI=-101 dB
+  Flags = 1a
+  Manufacturer = 4c000c0e08bfa6cd7055a7c69e3d67ca384210064a1d7edfba08
+Device 36:ba:92:c1:e5:e5 (random), RSSI=-108 dB
+  Flags = 1a
+  Manufacturer = 4c0009060337c0a84409
+Device d0:03:4b:e6:b6:8a (public), RSSI=-107 dB
+  Flags = 1a
+  Tx Power = 0c
+  Manufacturer = 4c0010050814357564
+Device e8:e3:74:b8:dc:34 (random), RSSI=-105 dB
+  Manufacturer = 4c0012020001
+Device ff:b3:dd:32:e4:20 (random), RSSI=-104 dB
+  Manufacturer = 4c0012020003
+```
+
+We will see a BLE device name `UART Service` and the corresponding  BLE MAC address `8c:aa:b5:8c:b7:1a`. Next we will create a BLE client to connect to this device using BLE MAC address of `8c:aa:b5:8c:b7:1a`.
+
 To create BLE client on the Raspberry pi, we need to set the following values for connection.
 - BLE MAC Address
 - Service UUID
