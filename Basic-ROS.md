@@ -361,7 +361,7 @@ if __name__ == '__main__':
     listener()
 ```
 
-and We set permission of `pub.py`
+and We set permission of `sub.py`
 
 ```
 pi@raspberrypi:~/linorobot_ws/src/tutorial/scripts $ chmod 755 sub.py
