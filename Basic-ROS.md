@@ -29,13 +29,12 @@ The following table is ROS command lines to interact with ROS. The star rating i
 `rosnode list` is a command to list all running ROS node.
 
 ```
-pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rosnode list
-/audio_stream_761_1642600357700
+pi@KidBrightAI02:~$ rosnode list
+/audio_node
 /cam_stream
 /rosbridge_websocket
 /rosout
-/rosserial_lino
-/save_wave_file
+/serial_node
 /server_stdio
 /web_video_server
 ```
