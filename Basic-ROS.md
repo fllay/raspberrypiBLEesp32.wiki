@@ -42,30 +42,18 @@ pi@KidBrightAI02:~$ rosnode list
 and `rostopic list` is a command to show all topics.
 
 ```
-pi@raspberrypi:~/kbclientNew/nectec-client/dist/cake $ rostopic list
+pi@KidBrightAI02:~$ rostopic list
 /a1
 /audio_int
 /client_count
-/cmd_vel
 /connected_clients
 /diagnostics
-/inference
-/inputAN
-/output
 /output/image_raw/compressed
-/record_status
 /rosout
 /rosout_agg
-/save_wave_file/cancel
-/save_wave_file/feedback
-/save_wave_file/goal
-/save_wave_file/result
-/save_wave_file/status
-/sound_level
 /std_done
 /std_out
 /std_out_python
-/voltage
 ```
 
 `rostopic info` is a command to show information about underlying topic.
