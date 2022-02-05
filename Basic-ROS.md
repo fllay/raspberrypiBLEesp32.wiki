@@ -150,8 +150,13 @@ Connections:
 ## Create a ROS package
 `catkin_create_pkg package_name std_msgs rospy roscpp` is the command to create ROS package. Let us create a ROS package called tutorial.
 First change directory to `linorobot_ws/src/`
+Raspberry pi
 ```
 pi@raspberrypi:~ $ cd linorobot_ws/src/
+```
+NanoPi
+```
+cd kidbright_ws/src/
 ```
 Then create `tutorial` package 
 ```
