@@ -86,3 +86,78 @@ pi@KidBrightAI02:~$ sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/p
 
 
 ```
+
+Remove start up
+
+```
+pi@KidBrightAI02:~$ pm2 list
+┌─────┬──────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id  │ name     │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├─────┼──────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 1   │ app3     │ default     │ 1.0.0   │ fork    │ 1080     │ 76s    │ 0    │ online    │ 0%       │ 370.1mb  │ pi       │ disabled │
+│ 0   │ index    │ default     │ 1.0.0   │ fork    │ 1073     │ 76s    │ 0    │ online    │ 0.4%     │ 70.7mb   │ pi       │ disabled │
+│ 2   │ test1    │ default     │ 0.1.0   │ fork    │ 1085     │ 76s    │ 0    │ online    │ 38.5%    │ 28.3mb   │ pi       │ disabled │
+└─────┴──────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+pi@KidBrightAI02:~$ pm2 stop test1
+[PM2] Applying action stopProcessId on app [test1](ids: 2)
+[PM2] [test1](2) ✓
+┌─────┬──────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id  │ name     │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├─────┼──────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 1   │ app3     │ default     │ 1.0.0   │ fork    │ 1080     │ 86s    │ 0    │ online    │ 0%       │ 370.1mb  │ pi       │ disabled │
+│ 0   │ index    │ default     │ 1.0.0   │ fork    │ 1073     │ 86s    │ 0    │ online    │ 0%       │ 58.2mb   │ pi       │ disabled │
+│ 2   │ test1    │ default     │ 0.1.0   │ fork    │ 0        │ 0      │ 0    │ stopped   │ 0%       │ 0b       │ pi       │ disabled │
+└─────┴──────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+pi@KidBrightAI02:~$ 
+pi@KidBrightAI02:~$ 
+pi@KidBrightAI02:~$ pm2 save 
+[PM2] Saving current process list...
+[PM2] Successfully saved in /home/pi/.pm2/dump.pm2
+pi@KidBrightAI02:~$ pm2 startup
+[PM2] Init System found: systemd
+pi
+[PM2] To setup the Startup Script, copy/paste the following command:
+sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
+pi@KidBrightAI02:~$ sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
+[PM2] Init System found: systemd
+Platform systemd
+Template
+[Unit]
+Description=PM2 process manager
+Documentation=https://pm2.keymetrics.io/
+After=network.target
+
+[Service]
+Type=forking
+User=pi
+LimitNOFILE=infinity
+LimitNPROC=infinity
+LimitCORE=infinity
+Environment=PATH=/opt/ros/melodic/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/usr/bin:/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+Environment=PM2_HOME=/home/pi/.pm2
+PIDFile=/home/pi/.pm2/pm2.pid
+Restart=on-failure
+
+ExecStart=/usr/lib/node_modules/pm2/bin/pm2 resurrect
+ExecReload=/usr/lib/node_modules/pm2/bin/pm2 reload all
+ExecStop=/usr/lib/node_modules/pm2/bin/pm2 kill
+
+[Install]
+WantedBy=multi-user.target
+
+Target path
+/etc/systemd/system/pm2-pi.service
+Command list
+[ 'systemctl enable pm2-pi' ]
+[PM2] Writing init configuration in /etc/systemd/system/pm2-pi.service
+[PM2] Making script booting at startup...
+[PM2] [-] Executing: systemctl enable pm2-pi...
+[PM2] [v] Command successfully executed.
++---------------------------------------+
+[PM2] Freeze a process list on reboot via:
+$ pm2 save
+
+[PM2] Remove init script via:
+$ pm2 unstartup systemd
+pi@KidBrightAI02:~$ 
+```
