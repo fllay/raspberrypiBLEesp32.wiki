@@ -53,7 +53,8 @@ We then enter a file name and click OK.
 Our newly created file will show up on the file panel.
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(34).png?raw=true)
 
-## Startup using pm2
+## Upstart using pm2
+### Create upstart using pm2
 We can use `pm2` to start our project when robot start.  
 
 ```
@@ -95,7 +96,7 @@ pi@KidBrightAI02:~$ sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/p
 
 
 
-Remove start up
+### Remove up start
 
 ```
 pi@KidBrightAI02:~$ pm2 list
