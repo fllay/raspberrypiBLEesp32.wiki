@@ -54,6 +54,13 @@ Our newly created file will show up on the file panel.
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(34).png?raw=true)
 
 ## Startup using pm2
+We can use `pm2` to start our project when robot start.  
+
+```
+start /home/pi/kbclientNew/nectec-client/dist/fa/test1.py  --name test1 --interpreter python3
+```
+`/home/pi/kbclientNew/nectec-client/dist/<span style="color:red">fa</span>/test1.py` 
+
 ```
 pi@KidBrightAI02:~$ pm2 start /home/pi/kbclientNew/nectec-client/dist/fa/test1.py  --name test1 --interpreter python3
 [PM2] Starting /home/pi/kbclientNew/nectec-client/dist/fa/test1.py in fork_mode (1 instance)
