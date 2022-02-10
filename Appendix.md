@@ -53,4 +53,36 @@ We then enter a file name and click OK.
 Our newly created file will show up on the file panel.
 ![](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/Screenshot%20(34).png?raw=true)
 
+## Startup using pm2
+```
+pi@KidBrightAI02:~$ pm2 start /home/pi/kbclientNew/nectec-client/dist/fa/test1.py  --name test1 --interpreter python3
+[PM2] Starting /home/pi/kbclientNew/nectec-client/dist/fa/test1.py in fork_mode (1 instance)
+[PM2] Done.
+┌─────┬──────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
+│ id  │ name     │ namespace   │ version │ mode    │ pid      │ uptime │ ↺    │ status    │ cpu      │ mem      │ user     │ watching │
+├─────┼──────────┼─────────────┼─────────┼─────────┼──────────┼────────┼──────┼───────────┼──────────┼──────────┼──────────┼──────────┤
+│ 1   │ app3     │ default     │ 1.0.0   │ fork    │ 1071     │ 29m    │ 0    │ online    │ 0%       │ 367.3mb  │ pi       │ disabled │
+│ 0   │ index    │ default     │ 1.0.0   │ fork    │ 1064     │ 29m    │ 0    │ online    │ 0%       │ 60.5mb   │ pi       │ disabled │
+│ 2   │ test1    │ default     │ 0.1.0   │ fork    │ 3460     │ 0s     │ 0    │ online    │ 100%     │ 7.8mb    │ pi       │ disabled │
+└─────┴──────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+[PM2][WARN] Current process list running is not in sync with saved list. Type 'pm2 save' to synchronize or enable autosync via 'pm2 set pm2:autodump true'
+pi@KidBrightAI02:~$ 
+pi@KidBrightAI02:~$ 
+pi@KidBrightAI02:~$ 
+pi@KidBrightAI02:~$ 
+pi@KidBrightAI02:~$ 
+pi@KidBrightAI02:~$ pm2 save
+[PM2] Saving current process list...
+[PM2] Successfully saved in /home/pi/.pm2/dump.pm2
+pi@KidBrightAI02:~$ 
+pi@KidBrightAI02:~$ 
+pi@KidBrightAI02:~$ 
+pi@KidBrightAI02:~$ pm2 startup
+[PM2] Init System found: systemd
+pi
+[PM2] To setup the Startup Script, copy/paste the following command:
+sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
+pi@KidBrightAI02:~$ sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
 
+
+```
