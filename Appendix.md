@@ -97,7 +97,7 @@ pi@KidBrightAI02:~$ sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/p
 
 
 ### Remove up start
-
+`pm2 list` to show all running sessions.
 ```
 pi@KidBrightAI02:~$ pm2 list
 ┌─────┬──────────┬─────────────┬─────────┬─────────┬──────────┬────────┬──────┬───────────┬──────────┬──────────┬──────────┬──────────┐
@@ -107,6 +107,9 @@ pi@KidBrightAI02:~$ pm2 list
 │ 0   │ index    │ default     │ 1.0.0   │ fork    │ 1073     │ 76s    │ 0    │ online    │ 0.4%     │ 70.7mb   │ pi       │ disabled │
 │ 2   │ test1    │ default     │ 0.1.0   │ fork    │ 1085     │ 76s    │ 0    │ online    │ 38.5%    │ 28.3mb   │ pi       │ disabled │
 └─────┴──────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
+```
+We can stop `test1` by using `pm2 stop test1`.
+```
 pi@KidBrightAI02:~$ pm2 stop test1
 [PM2] Applying action stopProcessId on app [test1](ids: 2)
 [PM2] [test1](2) ✓
@@ -117,16 +120,29 @@ pi@KidBrightAI02:~$ pm2 stop test1
 │ 0   │ index    │ default     │ 1.0.0   │ fork    │ 1073     │ 86s    │ 0    │ online    │ 0%       │ 58.2mb   │ pi       │ disabled │
 │ 2   │ test1    │ default     │ 0.1.0   │ fork    │ 0        │ 0      │ 0    │ stopped   │ 0%       │ 0b       │ pi       │ disabled │
 └─────┴──────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
-pi@KidBrightAI02:~$ 
-pi@KidBrightAI02:~$ 
+```
+Once `test1` is stopped. We can save all remaining sessions.
+```
 pi@KidBrightAI02:~$ pm2 save 
 [PM2] Saving current process list...
 [PM2] Successfully saved in /home/pi/.pm2/dump.pm2
+```
+
+We can then `pm2 startup` again
+```
 pi@KidBrightAI02:~$ pm2 startup
 [PM2] Init System found: systemd
 pi
 [PM2] To setup the Startup Script, copy/paste the following command:
 sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
+```
+and copy the last line. 
+
+```
+sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
+```
+
+```
 pi@KidBrightAI02:~$ sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
 [PM2] Init System found: systemd
 Platform systemd
