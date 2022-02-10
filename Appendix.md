@@ -59,7 +59,7 @@ We can use `pm2` to start our project when robot start.
 ```
 start /home/pi/kbclientNew/nectec-client/dist/fa/test1.py  --name test1 --interpreter python3
 ```
-`/home/pi/kbclientNew/nectec-client/dist/<span style="color:red">fa</span>/test1.py` 
+/home/pi/kbclientNew/nectec-client/dist/<span style="color:red">fa</span>/test1.py where <span style="color:red">fa</span> is the project name
 
 ```
 pi@KidBrightAI02:~$ pm2 start /home/pi/kbclientNew/nectec-client/dist/fa/test1.py  --name test1 --interpreter python3
