@@ -57,9 +57,9 @@ Our newly created file will show up on the file panel.
 We can use `pm2` to start our project when robot start.  
 
 ```
-start /home/pi/kbclientNew/nectec-client/dist/fa/test1.py  --name test1 --interpreter python3
+pm2 start /home/pi/kbclientNew/nectec-client/dist/fa/test1.py  --name test1 --interpreter python3
 ```
-/home/pi/kbclientNew/nectec-client/dist/`diff - fa`/test1.py where <span style="color:red">fa</span> is the project name
+/home/pi/kbclientNew/nectec-client/dist/_fa_/test1.py where _fa_ is the project name
 
 ```
 pi@KidBrightAI02:~$ pm2 start /home/pi/kbclientNew/nectec-client/dist/fa/test1.py  --name test1 --interpreter python3
@@ -73,26 +73,27 @@ pi@KidBrightAI02:~$ pm2 start /home/pi/kbclientNew/nectec-client/dist/fa/test1.p
 │ 2   │ test1    │ default     │ 0.1.0   │ fork    │ 3460     │ 0s     │ 0    │ online    │ 100%     │ 7.8mb    │ pi       │ disabled │
 └─────┴──────────┴─────────────┴─────────┴─────────┴──────────┴────────┴──────┴───────────┴──────────┴──────────┴──────────┴──────────┘
 [PM2][WARN] Current process list running is not in sync with saved list. Type 'pm2 save' to synchronize or enable autosync via 'pm2 set pm2:autodump true'
-pi@KidBrightAI02:~$ 
-pi@KidBrightAI02:~$ 
-pi@KidBrightAI02:~$ 
-pi@KidBrightAI02:~$ 
-pi@KidBrightAI02:~$ 
+```
+Then we need to save all running sessions.
+```
 pi@KidBrightAI02:~$ pm2 save
 [PM2] Saving current process list...
 [PM2] Successfully saved in /home/pi/.pm2/dump.pm2
-pi@KidBrightAI02:~$ 
-pi@KidBrightAI02:~$ 
-pi@KidBrightAI02:~$ 
+```
+Next, we let the pm2 start all sessions when the system start up
+```
 pi@KidBrightAI02:~$ pm2 startup
 [PM2] Init System found: systemd
 pi
 [PM2] To setup the Startup Script, copy/paste the following command:
 sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
-pi@KidBrightAI02:~$ sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
-
-
 ```
+We need to copy and paste the last line like so
+```
+pi@KidBrightAI02:~$ sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u pi --hp /home/pi
+```
+
+
 
 Remove start up
 
