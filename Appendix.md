@@ -58,7 +58,7 @@ Our newly created file will show up on the file panel.
 We can use `pm2` to start our project when robot start.  
 
 ```
-pm2 start /home/pi/kbclientNew/nectec-client/dist/fa/test1.py  --name test1 --interpreter python3 --restart-delay 10000
+pm2 start /home/pi/kbclientNew/nectec-client/dist/fa/test1.py  --name test1 --interpreter python3 
 ```
 /home/pi/kbclientNew/nectec-client/dist/_fa_/test1.py where _fa_ is the project name
 
