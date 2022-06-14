@@ -303,21 +303,19 @@ class MyDelegate(btle.DefaultDelegate):
 
 # Initialisation  -------
 
-p = btle.Peripheral("8C:AA:B5:8C:B7:1A")   #NodeMCU-32S
-#p = btle.Peripheral("24:0a:c4:e8:0f:9a")   #ESP32-DevKitC V4
+def bleConnect(addr):
+    p = btle.Peripheral(addr)   #NodeMCU-32S
+    # Setup to turn notifications on, e.g.
+    svc = p.getServiceByUUID("6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
+    p.setDelegate( MyDelegate())
+    return svc
+    
 
-# Setup to turn notifications on, e.g.
-svc = p.getServiceByUUID("6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
+addr = "80:7D:3A:FC:57:52"
+svc = bleConnect(addr)
 ch_Tx = svc.getCharacteristics("6E400002-B5A3-F393-E0A9-E50E24DCCA9E")[0]
 ch_Rx = svc.getCharacteristics("6E400003-B5A3-F393-E0A9-E50E24DCCA9E")[0]
-
-p.setDelegate( MyDelegate())
-
-setup_data = b"\x01\00"
-p.writeCharacteristic(ch_Rx.valHandle+1, setup_data)
-
 lasttime = time.localtime()
-
 while True:
     """
     if p.waitForNotifications(1.0):
@@ -334,11 +332,24 @@ while True:
         try:
             ch_Tx.write(btime, True)
         except btle.BTLEException:
-            print("btle.BTLEException");
-        #print(stringtime)
-        #ch_Tx.write(b'wait...', True)
-        
-    # Perhaps do something else here
+            
+            print("btle.BTLEException1");
+            while True:
+                try:
+                    print("trying to reconnect with "  )
+                    svc = bleConnect(addr)
+                    ch_Tx = svc.getCharacteristics("6E400002-B5A3-F393-E0A9-E50E24DCCA9E")[0]
+                    ch_Rx = svc.getCharacteristics("6E400003-B5A3-F393-E0A9-E50E24DCCA9E")[0]
+                 
+                    print("re-connected to ")
+                    
+                    time.sleep(1)
+                    break
+                except:
+                    continue
+
+
+
 ```
 
 This code will send date-time to the BLE peripheral (Kidbright32 board) every 1 second. Once run this code at the terminal.
