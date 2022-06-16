@@ -377,3 +377,86 @@ b'r'
 b'u'
 b'\n'
 ```
+
+
+To use BLE with ROS node.
+
+```
+#!/usr/bin/env python3
+import rospy
+from std_msgs.msg import String
+from kidbright_tpu.msg import tpu_objects
+from bluepy import btle
+import time
+
+class MyDelegate(btle.DefaultDelegate):
+    def __init__(self):
+        btle.DefaultDelegate.__init__(self)
+        # ... initialise here
+
+    def handleNotification(self, cHandle, data):
+        #print("\n- handleNotification -\n")
+        print(data)
+        # ... perhaps check cHandle
+        # ... process 'data'
+
+# Initialisation  -------
+
+def bleConnect(addr):
+    p = btle.Peripheral(addr)   #NodeMCU-32S
+    # Setup to turn notifications on, e.g.
+    svc = p.getServiceByUUID("6E400001-B5A3-F393-E0A9-E50E24DCCA9E")
+    p.setDelegate( MyDelegate())
+    return svc
+    
+
+addr = "9C:9C:1F:C5:BF:BA"
+svc = bleConnect(addr)
+ch_Tx = svc.getCharacteristics("6E400002-B5A3-F393-E0A9-E50E24DCCA9E")[0]
+ch_Rx = svc.getCharacteristics("6E400003-B5A3-F393-E0A9-E50E24DCCA9E")[0]
+
+
+def callback(data):
+    global ch_Tx, ch_Rx, svc
+    #print(data.tpu_objects)
+    for obj in data.tpu_objects:
+        #rospy.loginfo(rospy.get_caller_id() + "I heard %s", obj.label)
+        try:
+            bleData = bytes(obj.label, 'utf-8')
+            ch_Tx.write(bleData, True)
+        except btle.BTLEException:
+            
+            print("btle.BTLEException1");
+            while True:
+                try:
+                    print("trying to reconnect with "  )
+                    svc = bleConnect(addr)
+                    ch_Tx = svc.getCharacteristics("6E400002-B5A3-F393-E0A9-E50E24DCCA9E")[0]
+                    ch_Rx = svc.getCharacteristics("6E400003-B5A3-F393-E0A9-E50E24DCCA9E")[0]
+                 
+                    print("re-connected to ")
+                    
+                    time.sleep(1)
+                    break
+                except:
+                    continue
+    
+def listener():
+
+    # In ROS, nodes are uniquely named. If two nodes with the same
+    # name are launched, the previous one is kicked off. The
+    # anonymous=True flag means that rospy will choose a unique
+    # name for our 'listener' node so that multiple listeners can
+    # run simultaneously.
+    
+    rospy.init_node('listener', anonymous=True)
+
+    rospy.Subscriber("/tpu_objects", tpu_objects, callback)
+
+    # spin() simply keeps python from exiting until this node is stopped
+    rospy.spin()
+
+if __name__ == '__main__':
+    listener()
+
+```
