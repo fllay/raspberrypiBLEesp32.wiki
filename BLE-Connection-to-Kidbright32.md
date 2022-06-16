@@ -202,7 +202,7 @@ You should consider upgrading via the '/usr/bin/python3 -m pip install --upgrade
 
 We start with scanning code to see all BLE devices around us. Let create a `bluesman.py`
 
-```
+```python
 from bluepy.btle import Scanner, DefaultDelegate
 
 class ScanDelegate(DefaultDelegate):
