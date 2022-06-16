@@ -460,3 +460,7 @@ if __name__ == '__main__':
     listener()
 
 ```
+
+To establish BLE connections to multiple KidBright boards, we need to create a python file for each KidBright board and each python python will be executed concurrently on the Raspberry pi. 
+![alt text](https://github.com/fllay/raspberrypiBLEesp32/blob/main/images/multpleBLEservers.png?raw=true)
+
