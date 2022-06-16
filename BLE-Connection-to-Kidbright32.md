@@ -381,7 +381,7 @@ b'\n'
 
 To use BLE with ROS node.
 
-```
+```python
 #!/usr/bin/env python3
 import rospy
 from std_msgs.msg import String
